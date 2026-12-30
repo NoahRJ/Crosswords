@@ -32,7 +32,7 @@ function PuzzleCard({ puzzle }) {
 
 export default function PuzzleIndex({ puzzles }) {
   return (
-    <div className="app home-page">
+    <div className="app">
       <header className="home-hero">
         <p className="eyebrow">Crosswords</p>
         <h1>Pick a puzzle and start solving</h1>

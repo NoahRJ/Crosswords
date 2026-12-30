@@ -16,15 +16,6 @@ function cleanText(value) {
   return typeof value === 'string' ? value.replace(/\s+/g, ' ').trim() : '';
 }
 
-function readIpuzDifficulty(file) {
-  try {
-    const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
-    return cleanText(raw.difficulty);
-  } catch {
-    return '';
-  }
-}
-
 /**
  * Scan public/puzzles and build the index shown on the home page.
  *
@@ -71,9 +62,8 @@ function buildPuzzleManifest() {
       file,
       title: cleanText(puzzle.title) || fallbackTitle,
       author: cleanText(puzzle.author),
-      copyright: cleanText(puzzle.copyright),
       date: cleanText(puzzle.date),
-      difficulty: readIpuzDifficulty(fullPath),
+      difficulty: cleanText(puzzle.additionalProperties?.difficulty),
       width: puzzle.grid.width,
       height: puzzle.grid.height,
       acrossCount: puzzle.clues.across.length,

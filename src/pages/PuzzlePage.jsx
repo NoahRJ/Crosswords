@@ -119,7 +119,6 @@ function describeCheck({ correct, wrong, empty }) {
 
 export default function PuzzlePage({ puzzle: entry }) {
   const [data, setData] = useState(null);
-  const [meta, setMeta] = useState(null);
   const [error, setError] = useState(null);
   const [elapsed, setElapsed] = useState(0);
   const [timerRunning, setTimerRunning] = useState(false);
@@ -155,7 +154,6 @@ export default function PuzzlePage({ puzzle: entry }) {
         solutionCellsRef.current = cells;
 
         setSolutionCells(cells);
-        setMeta(puzzle);
         setData(crosswordData);
         setTimerRunning(true);
       })
@@ -334,8 +332,8 @@ export default function PuzzlePage({ puzzle: entry }) {
     setTimerRunning(false);
   };
 
-  const title = meta?.title?.trim() || entry.title || entry.file;
-  const author = meta?.author?.trim() || entry.author;
+  const title = entry.title || entry.file;
+  const author = entry.author;
   const clueCount = entry.acrossCount + entry.downCount;
   const checkSummary = checkResult ? describeCheck(checkResult) : null;
 
