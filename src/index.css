@@ -302,7 +302,28 @@ a {
 .solver-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.5rem;
+}
+
+.check-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.25rem;
+  color: #57534e;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+.check-toggle input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--ink);
+  cursor: pointer;
 }
 
 .btn {
@@ -331,6 +352,18 @@ a {
   outline: none;
 }
 
+.btn-check {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
+}
+
+.btn-check:hover,
+.btn-check:focus-visible {
+  background: #292524;
+  border-color: #292524;
+}
+
 .btn-reveal {
   color: var(--danger);
   border-color: #f0c9c9;
@@ -340,6 +373,29 @@ a {
 .btn-reveal:focus-visible {
   background: #fef2f2;
   border-color: #e5a3a3;
+}
+
+.check-result {
+  margin: -0.55rem 0 1.25rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 9px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.check-result.info {
+  background: #f5f5f4;
+  color: #57534e;
+}
+
+.check-result.success {
+  background: #dcfce7;
+  color: var(--success);
+}
+
+.check-result.error {
+  background: #fee2e2;
+  color: var(--danger);
 }
 
 .solver {
@@ -373,6 +429,24 @@ a {
   border: 1px solid var(--line);
   border-radius: 8px;
   overflow: hidden;
+}
+
+.solver .grid g.cell-check-correct rect {
+  fill: #dcfce7;
+  stroke: #16a34a;
+}
+
+.solver .grid g.cell-check-correct text.guess-text-correct {
+  fill: #166534 !important;
+}
+
+.solver .grid g.cell-check-wrong rect {
+  fill: #fee2e2;
+  stroke: #b91c1c;
+}
+
+.solver .grid g.cell-check-wrong text.guess-text-incorrect {
+  fill: #b91c1c !important;
 }
 
 .solver .clues {
