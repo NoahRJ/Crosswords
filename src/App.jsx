@@ -1,40 +1,36 @@
-import { useEffect, useState } from 'react';
-import Crossword from '@jaredreisinger/react-crossword';
-import { loadPuzzle, toCrosswordData } from './lib/puzzle';
-
-// Puzzle asset, served from /public. BASE_URL keeps this correct under a
-// GitHub Pages sub-path once `base` is configured for the deploy.
-const PUZZLE_URL = `${import.meta.env.BASE_URL}puzzles/test_puzzle.puz`;
+import { useMemo } from 'react';
+import puzzles from 'virtual:puzzles';
+import PuzzleIndex from './pages/PuzzleIndex.jsx';
+import PuzzlePage from './pages/PuzzlePage.jsx';
+import { useHashRoute } from './lib/router.js';
 
 export default function App() {
-  const [data, setData] = useState(null);
-  const [meta, setMeta] = useState(null);
-  const [error, setError] = useState(null);
+  const route = useHashRoute();
+  const puzzlesByFile = useMemo(
+    () => new Map(puzzles.map((puzzle) => [puzzle.file, puzzle])),
+    [],
+  );
 
-  useEffect(() => {
-    let alive = true;
-    loadPuzzle(PUZZLE_URL, 'test_puzzle.puz')
-      .then((puzzle) => {
-        if (!alive) return;
-        setMeta(puzzle);
-        setData(toCrosswordData(puzzle));
-      })
-      .catch((e) => alive && setError(e.message));
-    return () => {
-      alive = false;
-    };
-  }, []);
+  if (route.name === 'home') {
+    return <PuzzleIndex puzzles={puzzles} />;
+  }
 
-  if (error) return <p className="error">Could not load puzzle: {error}</p>;
-  if (!data) return <p className="loading">Loading puzzle…</p>;
+  if (route.name === 'puzzle') {
+    const puzzle = puzzlesByFile.get(route.file);
+    if (puzzle) {
+      return <PuzzlePage key={puzzle.file} puzzle={puzzle} />;
+    }
+  }
 
   return (
     <div className="app">
-      <header className="app-header">
-        <h1>{meta.title || 'Crossword'}</h1>
-        {meta.author ? <p className="byline">by {meta.author}</p> : null}
-      </header>
-      <Crossword data={data} />
+      <div className="error-panel">
+        <h1>Puzzle not found</h1>
+        <p>That puzzle does not exist on this site.</p>
+        <a className="btn" href="#/">
+          Back to puzzles
+        </a>
+      </div>
     </div>
   );
 }

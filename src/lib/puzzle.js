@@ -1,7 +1,7 @@
 import { parse } from '@xwordly/xword-parser';
 
 /**
- * Fetch a puzzle file (.puz / .ipuz / .jpz) and parse it into the
+ * Fetch a canonical `.ipuz` puzzle file and parse it into the
  * xword-parser unified `Puzzle` shape.
  */
 export async function loadPuzzle(url, filename) {
@@ -24,12 +24,15 @@ export async function loadPuzzle(url, filename) {
 export function toCrosswordData(puzzle) {
   const { grid, clues } = puzzle;
 
-  // Map each clue number to its grid cell (the entry's start position).
+  // Map each clue number to its grid cell (the entry's start position). The
+  // first matching cell in scan order is the entry's start for both directions.
   const numberToPos = new Map();
   for (let row = 0; row < grid.height; row++) {
     for (let col = 0; col < grid.width; col++) {
       const cell = grid.cells[row]?.[col];
-      if (cell && cell.number != null) numberToPos.set(cell.number, { row, col });
+      if (cell && cell.number != null && !numberToPos.has(cell.number)) {
+        numberToPos.set(cell.number, { row, col });
+      }
     }
   }
 
@@ -50,23 +53,30 @@ export function toCrosswordData(puzzle) {
   }
 
   const data = { across: {}, down: {} };
+
   for (const clue of clues.across ?? []) {
-    const pos = numberToPos.get(clue.number) ?? { row: 0, col: 0 };
+    const pos = numberToPos.get(clue.number);
+    const answerText = answer(clue.number, 'across');
+    if (!pos || !answerText) continue;
     data.across[clue.number] = {
-      clue: clue.text,
-      answer: answer(clue.number, 'across'),
+      clue: clue.text.trim() || '(no clue)',
+      answer: answerText,
       row: pos.row,
       col: pos.col,
     };
   }
+
   for (const clue of clues.down ?? []) {
-    const pos = numberToPos.get(clue.number) ?? { row: 0, col: 0 };
+    const pos = numberToPos.get(clue.number);
+    const answerText = answer(clue.number, 'down');
+    if (!pos || !answerText) continue;
     data.down[clue.number] = {
-      clue: clue.text,
-      answer: answer(clue.number, 'down'),
+      clue: clue.text.trim() || '(no clue)',
+      answer: answerText,
       row: pos.row,
       col: pos.col,
     };
   }
+
   return data;
 }
