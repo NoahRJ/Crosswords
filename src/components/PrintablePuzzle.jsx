@@ -89,7 +89,7 @@ export default function PrintablePuzzle({ data, width, height, title, author }) 
     <section className="print-sheet" aria-label="Printable puzzle">
       <header className="print-header">
         <h1>{title}</h1>
-        {author ? <p className="print-author">by {author}</p> : null}
+        {author ? <p className="print-author">{author}</p> : null}
       </header>
 
       <div className="print-grid" style={{ maxWidth: gridMaxWidth }}>

@@ -17,7 +17,7 @@ Legacy `.puz` / `.jpz` files are not supported by the site; the build fails if o
 
 - Puzzle index auto-generated at build time from `public/puzzles/` (title, author, size, clue count, difficulty/date when available, and a grid thumbnail).
 - Solver page with grid, across/down clues, timer, clear, reveal-solution, and print controls.
-- **Print** produces a clean, fillable blank grid with numbered squares and across/down clues in a two-column layout.
+- **Print** produces a clean, fillable blank grid with numbered squares, followed by all across clues and then all down clues stacked vertically.
 - **Check** button and **Auto-check** option mark correct squares green and incorrect squares red; **Tab** / **Shift+Tab** step through clues in order.
 - Progress is saved per puzzle in `localStorage`, so refreshing keeps your place.
 - Hash-based routing, so the build works as static files under any path (including GitHub Pages project sites).

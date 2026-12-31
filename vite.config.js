@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { parse } from '@xwordly/xword-parser';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+import { decodeHtmlEntities } from './src/lib/text.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUZZLES_DIR = path.resolve(__dirname, 'public/puzzles');
@@ -13,7 +14,9 @@ const VIRTUAL_MODULE_ID = 'virtual:puzzles';
 const RESOLVED_VIRTUAL_MODULE_ID = `\0${VIRTUAL_MODULE_ID}`;
 
 function cleanText(value) {
-  return typeof value === 'string' ? value.replace(/\s+/g, ' ').trim() : '';
+  return typeof value === 'string'
+    ? decodeHtmlEntities(value).replace(/\s+/g, ' ').trim()
+    : '';
 }
 
 /**

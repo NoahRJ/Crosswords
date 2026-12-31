@@ -13,7 +13,7 @@ function PuzzleCard({ puzzle }) {
       />
       <div className="puzzle-card-body">
         <h2>{puzzle.title}</h2>
-        {puzzle.author ? <p className="puzzle-author">by {puzzle.author}</p> : null}
+        {puzzle.author ? <p className="puzzle-author">{puzzle.author}</p> : null}
         <ul className="puzzle-facts">
           <li>
             {puzzle.width}×{puzzle.height}

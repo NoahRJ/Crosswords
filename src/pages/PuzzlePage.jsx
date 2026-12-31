@@ -349,7 +349,7 @@ export default function PuzzlePage({ puzzle: entry }) {
 
       <header className="puzzle-header">
         <h1>{title}</h1>
-        {author ? <p className="byline">by {author}</p> : null}
+        {author ? <p className="byline">{author}</p> : null}
         <p className="puzzle-submeta">
           {entry.width}×{entry.height} · {clueCount} clues
           {entry.difficulty ? ` · ${entry.difficulty}` : ''}
