@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Crossword } from '@jaredreisinger/react-crossword';
 import { loadPuzzle, toCrosswordData } from '../lib/puzzle.js';
+import PrintablePuzzle from '../components/PrintablePuzzle.jsx';
 
 const CROSSWORD_THEME = {
   allowNonSquare: true,
@@ -365,6 +366,7 @@ export default function PuzzlePage({ puzzle: entry }) {
       ) : !data ? (
         <p className="loading">Loading puzzle…</p>
       ) : (
+        <>
         <section className="solver-panel">
           <div className="solver-toolbar">
             <div className="solver-status">
@@ -397,6 +399,14 @@ export default function PuzzlePage({ puzzle: entry }) {
               <button type="button" className="btn" onClick={handleReset}>
                 Clear
               </button>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => window.print()}
+                title="Print a blank puzzle with clues"
+              >
+                Print
+              </button>
               <button type="button" className="btn btn-reveal" onClick={handleReveal}>
                 Reveal solution
               </button>
@@ -426,6 +436,14 @@ export default function PuzzlePage({ puzzle: entry }) {
             />
           </div>
         </section>
+        <PrintablePuzzle
+          data={data}
+          width={entry.width}
+          height={entry.height}
+          title={title}
+          author={author}
+        />
+        </>
       )}
     </div>
   );
